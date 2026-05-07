@@ -46,7 +46,7 @@ export default function HomeEvents() {
           </div>
         ) : events.length === 0 ? (
           <div className="text-center py-16">
-            <p className="font-body text-white/40 text-lg italic">No upcoming events at this time.</p>
+            <p className="font-body text-white/40 text-lg italic">No featured events at this time.</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

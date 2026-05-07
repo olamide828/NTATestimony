@@ -78,7 +78,7 @@ export default function Footer() {
             <li className="flex gap-3">
               <HiLocationMarker className="text-gold-400 flex-shrink-0 mt-0.5" size={16} />
               <span className="font-sans text-white/50 text-sm leading-relaxed">
-                New Testament Assembly Worldwide,<br />Testimony Parish, Lagos, Nigeria
+                New Testament Assembly Worldwide,<br />Testimony Parish, Temidire, Tamarc Igbo Oyinbo, Ogun state, Nigeria
               </span>
             </li>
             <li className="flex gap-3 items-center">
