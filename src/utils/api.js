@@ -41,8 +41,12 @@ export const getAdminMe = () => api.get('/admin/me')
 
 // ── Admin Events ──────────────────────────────────────────
 export const adminGetEvents = (params) => api.get('/admin/events', { params })
-export const adminCreateEvent = (data) => api.post('/admin/events', data)
-export const adminUpdateEvent = (id, data) => api.put(`/admin/events/${id}`, data)
+export const adminCreateEvent = (data) => api.post('/admin/events', data, {
+  headers: { 'Content-Type': 'multipart/form-data' },
+})
+export const adminUpdateEvent = (id, data) => api.put(`/admin/events/${id}`, data, {
+  headers: { 'Content-Type': 'multipart/form-data' },
+})
 export const adminDeleteEvent = (id) => api.delete(`/admin/events/${id}`)
 
 // ── Admin Registrations ───────────────────────────────────
@@ -53,7 +57,7 @@ export const adminUpdateRegistrationStatus = (id, status) => api.patch(`/admin/r
 // ── Admin Highlights ──────────────────────────────────────
 export const adminGetHighlights = () => api.get('/admin/highlights')
 export const adminCreateHighlight = (formData) => api.post('/admin/highlights', formData, {
-  headers: { 'Content-Type': 'multipart/form-data' }
+  headers: { 'Content-Type': 'multipart/form-data' },
 })
 export const adminDeleteHighlight = (id) => api.delete(`/admin/highlights/${id}`)
 

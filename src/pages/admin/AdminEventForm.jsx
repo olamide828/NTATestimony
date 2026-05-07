@@ -3,7 +3,7 @@ import { useNavigate, useParams, Link } from 'react-router-dom'
 import { adminCreateEvent, adminUpdateEvent, adminGetEvents } from '../../utils/api'
 import { useForm } from 'react-hook-form'
 import { toast } from 'sonner'
-import { HiArrowLeft, HiUpload } from 'react-icons/hi'
+import { HiArrowLeft } from 'react-icons/hi'
 
 const CATEGORIES = ['Sunday Service', 'Prayer Meeting', 'Bible Study', 'Youth Program', 'Special Event', 'Conference', 'Outreach', 'Other']
 
@@ -21,7 +21,6 @@ export default function AdminEventForm() {
       registrationRequired: true,
       isPublished: true,
       isFeatured: false,
-      numberOfGuests: 1,
     }
   })
 
@@ -47,16 +46,29 @@ export default function AdminEventForm() {
   const onSubmit = async (data) => {
     setLoading(true)
     try {
-      // Build FormData so we can include a file if needed
-      const payload = {
-        ...data,
-        capacity: data.capacity ? Number(data.capacity) : null,
-      }
+      // Build FormData — required because the backend uses multer
+      const formData = new FormData()
+
+      formData.append('title', data.title)
+      formData.append('description', data.description)
+      formData.append('date', data.date)
+      formData.append('time', data.time)
+      formData.append('location', data.location)
+      formData.append('category', data.category || 'Special Event')
+      formData.append('isPublished', data.isPublished ? 'true' : 'false')
+      formData.append('isFeatured', data.isFeatured ? 'true' : 'false')
+      formData.append('registrationRequired', data.registrationRequired ? 'true' : 'false')
+
+      if (data.capacity) formData.append('capacity', Number(data.capacity))
+      if (data.endDate) formData.append('endDate', data.endDate)
+      if (data.registrationDeadline) formData.append('registrationDeadline', data.registrationDeadline)
+      if (data.imageUrl) formData.append('imageUrl', data.imageUrl)
+
       if (isEdit) {
-        await adminUpdateEvent(id, payload)
+        await adminUpdateEvent(id, formData)
         toast.success('Event updated.')
       } else {
-        await adminCreateEvent(payload)
+        await adminCreateEvent(formData)
         toast.success('Event created!')
       }
       navigate('/admin/events')
@@ -110,7 +122,12 @@ export default function AdminEventForm() {
             </div>
             <div>
               <label className="label-field">Image URL (optional)</label>
-              <input {...register('imageUrl')} className="input-field" placeholder="https://..." onChange={(e) => setImagePreview(e.target.value)} />
+              <input
+                {...register('imageUrl')}
+                className="input-field"
+                placeholder="https://..."
+                onChange={(e) => setImagePreview(e.target.value)}
+              />
             </div>
           </div>
 

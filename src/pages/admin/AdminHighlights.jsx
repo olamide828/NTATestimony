@@ -60,7 +60,8 @@ export default function AdminHighlights() {
       const fd = new FormData()
       fd.append('title', form.title)
       fd.append('description', form.description)
-      fd.append('isPublished', form.isPublished)
+      // Send as string — backend's isBoolean() validator accepts "true"/"false"
+      fd.append('isPublished', form.isPublished ? 'true' : 'false')
       if (form.relatedEvent) fd.append('relatedEvent', form.relatedEvent)
       previews.forEach((p) => fd.append('media', p.file))
 
