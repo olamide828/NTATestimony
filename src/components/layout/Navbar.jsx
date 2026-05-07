@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { HiMenuAlt3, HiX } from "react-icons/hi";
 import { motion, AnimatePresence } from "framer-motion";
-import NewTestamentLogo from "../../../public/cropped-NTA-fav.png"
+import NewTestamentLogo from "/cropped-NTA-fav.png"
 
 const links = [
   { to: "/", label: "Home" },
